@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Purbanchal Tours — Deep Forest & Golden Amber palette */
+    --background: 0.97 0.008 85;
+    --foreground: 0.18 0.03 45;
+
+    --card: 0.995 0.004 80;
+    --card-foreground: 0.18 0.03 45;
+
+    --popover: 0.995 0.004 80;
+    --popover-foreground: 0.18 0.03 45;
+
+    /* Deep Forest Green */
+    --primary: 0.32 0.08 145;
+    --primary-foreground: 0.98 0.005 80;
+
+    /* Warm Gold */
+    --secondary: 0.78 0.14 75;
+    --secondary-foreground: 0.15 0.03 45;
+
+    --muted: 0.93 0.012 80;
+    --muted-foreground: 0.48 0.02 60;
+
+    /* Rich Amber accent */
+    --accent: 0.72 0.16 60;
+    --accent-foreground: 0.12 0.02 40;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.015 70;
+    --input: 0.88 0.015 70;
+    --ring: 0.55 0.12 145;
+
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    --sidebar: 0.985 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.205 0 0;
+    --sidebar-primary-foreground: 0.985 0 0;
+    --sidebar-accent: 0.97 0 0;
+    --sidebar-accent-foreground: 0.205 0 0;
+    --sidebar-border: 0.922 0 0;
+    --sidebar-ring: 0.708 0 0;
+
+    /* Custom travel tokens */
+    --forest: 0.28 0.09 145;
+    --forest-light: 0.42 0.1 145;
+    --gold: 0.78 0.14 75;
+    --gold-dark: 0.62 0.16 65;
+    --cream: 0.97 0.008 85;
+    --earth: 0.55 0.07 55;
+    --hero-overlay: rgba(12, 28, 18, 0.62);
+  }
+
+  * {
+    @apply border-border;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Satoshi', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .text-forest {
+    color: oklch(var(--forest));
+  }
+  .bg-forest {
+    background-color: oklch(var(--forest));
+  }
+  .text-gold {
+    color: oklch(var(--gold));
+  }
+  .bg-gold {
+    background-color: oklch(var(--gold));
+  }
+  .bg-gold-dark {
+    background-color: oklch(var(--gold-dark));
+  }
+  .text-cream {
+    color: oklch(var(--cream));
+  }
+  .bg-cream {
+    background-color: oklch(var(--cream));
+  }
+  .text-earth {
+    color: oklch(var(--earth));
+  }
+
+  .section-heading {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .card-hover {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(28, 60, 35, 0.12);
+  }
+
+  .grain-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  .skeleton-pulse {
+    animation: skeleton-shimmer 1.5s ease-in-out infinite;
+    background: linear-gradient(90deg, oklch(0.92 0.01 80) 25%, oklch(0.88 0.012 80) 50%, oklch(0.92 0.01 80) 75%);
+    background-size: 200% 100%;
+  }
+
+  @keyframes skeleton-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
